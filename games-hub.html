@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>liu 的游戏合集</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#111827;color:#f9fafb}
-header{padding:16px;text-align:center} h1{margin:4px 0;font-size:22px} p{margin:0;color:#9ca3af;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px 12px}
-button{border:1px solid #374151;background:#1f2937;color:#f9fafb;padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
-button.active{background:#2563eb;border-color:#2563eb}
-iframe{width:100%;height:calc(100vh - 150px);border:0;background:#fff;display:block}
-footer{text-align:center;color:#6b7280;font-size:12px;padding:10px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,sans-serif;background:#111827;color:#f9fafb;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+header{padding:10px 16px 4px;text-align:center}
+h1{margin:2px 0;font-size:clamp(18px,4.5vw,24px)}
+header p{margin:0;color:#9ca3af;font-size:12px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 12px 10px}
+nav button{border:1px solid #374151;background:#1f2937;color:#f9fafb;padding:9px 16px;border-radius:999px;font-size:clamp(13px,3.5vw,15px);cursor:pointer}
+nav button.active{background:#2563eb;border-color:#2563eb}
+.stage{flex:1;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
+footer{text-align:center;color:#6b7280;font-size:11px;padding:6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+@media (max-height:500px){header{display:none}footer{display:none}nav{padding:6px 8px}}
+@media (min-width:900px){nav button{padding:10px 22px}}
 </style></head><body>
-<header><h1>🎮 liu 的游戏合集</h1><p>今天做的四个小玩意儿，都在这儿了</p></header>
-<nav><button class="active" onclick="show(0)">🍉 合成大西瓜</button><button onclick="show(1)">🐍 3D 贪吃蛇</button><button onclick="show(2)">🎰 3D 老虎机</button><button onclick="show(3)">🦩 鹈鹕骑车</button></nav>
+<header><h1>🎮 liu 的游戏合集</h1><p>三个小游戏，手机电脑都能玩</p></header>
+<nav><button class="active" onclick="show(0)">🍉 合成大西瓜</button><button onclick="show(1)">🐍 3D 贪吃蛇</button><button onclick="show(2)">🎰 3D 老虎机</button></nav>
+<div class="stage">
 <iframe id="f0" style="display:block" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot;&gt;
 &lt;head&gt;
@@ -357,163 +365,8 @@ cyls.forEach((c,i)=&gt;{c.style.transform=`rotateX(0deg)`});
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-"></iframe><iframe id="f3" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;zh-CN&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-&lt;title&gt;鹈鹕骑自行车 · 3D 动画&lt;/title&gt;
-&lt;style&gt;
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(180deg,#8ec9eb 0%,#cfeefb 55%,#fdeec9 100%); font-family:system-ui,sans-serif; overflow:hidden; }
-  h1 { color:#14425f; font-size:22px; margin:18px 0 4px; }
-  p { color:#3c637c; font-size:14px; margin-bottom:10px; }
-  .scene { width:min(92vw,760px); aspect-ratio: 760/420; perspective:900px; }
-  .tilt { width:100%; height:100%; transform-style:preserve-3d; animation:tilt 5s ease-in-out infinite; }
-  @keyframes tilt {
-    0%,100% { transform: rotateY(-14deg) rotateX(4deg); }
-    50% { transform: rotateY(14deg) rotateX(-3deg); }
-  }
-  svg { width:100%; height:100%; display:block; filter:drop-shadow(0 24px 18px rgba(20,66,95,.25)); }
-  .wheel { transform-box:fill-box; transform-origin:center; animation:spin 1.1s linear infinite; }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  .crank { transform-box:fill-box; transform-origin:center; animation:spin 1.1s linear infinite; }
-  .rider { animation:bob 0.55s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform:translateY(0); } to { transform:translateY(-7px); } }
-  .leg-front { transform-box:fill-box; transform-origin:top center; animation:pedal 1.1s ease-in-out infinite; }
-  .leg-back { transform-box:fill-box; transform-origin:top center; animation:pedal 1.1s ease-in-out infinite reverse; }
-  @keyframes pedal { 0%,100% { transform:rotate(14deg); } 50% { transform:rotate(-16deg); } }
-  .wing { transform-box:fill-box; transform-origin:left center; animation:steer 2.2s ease-in-out infinite alternate; }
-  @keyframes steer { from { transform:rotate(-3deg); } to { transform:rotate(5deg); } }
-  .beak-fish { animation:bob 0.55s ease-in-out infinite alternate-reverse; }
-  .cloud { animation:drift 9s linear infinite; }
-  .cloud.c2 { animation-duration:13s; animation-delay:-6s; }
-  @keyframes drift { from { transform:translateX(60px); } to { transform:translateX(-680px); } }
-  .road-dash { animation:road 0.7s linear infinite; }
-  @keyframes road { to { transform:translateX(-56px); } }
-  .speed { animation:dash 0.9s linear infinite; opacity:0; }
-  .speed.s2 { animation-delay:.3s; } .speed.s3 { animation-delay:.6s; }
-  @keyframes dash { 0% { transform:translateX(30px); opacity:0; } 30% { opacity:.8; } 100% { transform:translateX(-90px); opacity:0; } }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;鹈鹕骑自行车&lt;/h1&gt;
-  &lt;p&gt;纯 SVG 绘制 · CSS 3D 摆动视角 · 车轮、脚踏、双腿同步转动&lt;/p&gt;
-  &lt;div class=&quot;scene&quot;&gt;
-    &lt;div class=&quot;tilt&quot;&gt;
-      &lt;svg viewBox=&quot;0 0 760 420&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; role=&quot;img&quot; aria-label=&quot;一只鹈鹕骑着自行车&quot;&gt;
-        &lt;!-- sky elements --&gt;
-        &lt;circle cx=&quot;668&quot; cy=&quot;62&quot; r=&quot;30&quot; fill=&quot;#ffd94d&quot;/&gt;
-        &lt;g class=&quot;cloud&quot; fill=&quot;#ffffff&quot; opacity=&quot;0.95&quot;&gt;
-          &lt;ellipse cx=&quot;700&quot; cy=&quot;58&quot; rx=&quot;42&quot; ry=&quot;16&quot;/&gt;&lt;ellipse cx=&quot;672&quot; cy=&quot;48&quot; rx=&quot;26&quot; ry=&quot;13&quot;/&gt;
-        &lt;/g&gt;
-        &lt;g class=&quot;cloud c2&quot; fill=&quot;#ffffff&quot; opacity=&quot;0.85&quot;&gt;
-          &lt;ellipse cx=&quot;760&quot; cy=&quot;118&quot; rx=&quot;34&quot; ry=&quot;12&quot;/&gt;&lt;ellipse cx=&quot;736&quot; cy=&quot;110&quot; rx=&quot;20&quot; ry=&quot;10&quot;/&gt;
-        &lt;/g&gt;
-        &lt;!-- distant hills --&gt;
-        &lt;path d=&quot;M0 300 Q140 240 300 292 T760 282 V420 H0 Z&quot; fill=&quot;#9ed69a&quot;/&gt;
-        &lt;!-- road --&gt;
-        &lt;rect x=&quot;0&quot; y=&quot;322&quot; width=&quot;760&quot; height=&quot;98&quot; fill=&quot;#5b6670&quot;/&gt;
-        &lt;rect x=&quot;0&quot; y=&quot;322&quot; width=&quot;760&quot; height=&quot;10&quot; fill=&quot;#f4f6f7&quot;/&gt;
-        &lt;g class=&quot;road-dash&quot; fill=&quot;#ffd94d&quot;&gt;
-          &lt;rect x=&quot;20&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;76&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;132&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;188&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;244&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;300&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;356&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;412&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;468&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;524&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;580&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;636&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-          &lt;rect x=&quot;692&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;&lt;rect x=&quot;748&quot; y=&quot;366&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;4&quot;/&gt;
-        &lt;/g&gt;
-        &lt;!-- speed lines --&gt;
-        &lt;g stroke=&quot;#ffffff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;&gt;
-          &lt;line class=&quot;speed&quot; x1=&quot;210&quot; y1=&quot;150&quot; x2=&quot;130&quot; y2=&quot;150&quot;/&gt;
-          &lt;line class=&quot;speed s2&quot; x1=&quot;195&quot; y1=&quot;195&quot; x2=&quot;105&quot; y2=&quot;195&quot;/&gt;
-          &lt;line class=&quot;speed s3&quot; x1=&quot;215&quot; y1=&quot;240&quot; x2=&quot;140&quot; y2=&quot;240&quot;/&gt;
-        &lt;/g&gt;
-
-        &lt;!-- bicycle --&gt;
-        &lt;g stroke-linecap=&quot;round&quot;&gt;
-          &lt;!-- rear wheel --&gt;
-          &lt;g class=&quot;wheel&quot;&gt;
-            &lt;circle cx=&quot;268&quot; cy=&quot;322&quot; r=&quot;62&quot; fill=&quot;none&quot; stroke=&quot;#222&quot; stroke-width=&quot;7&quot;/&gt;
-            &lt;circle cx=&quot;268&quot; cy=&quot;322&quot; r=&quot;52&quot; fill=&quot;none&quot; stroke=&quot;#cfd8dc&quot; stroke-width=&quot;2&quot;/&gt;
-            &lt;g stroke=&quot;#90a4ae&quot; stroke-width=&quot;3&quot;&gt;
-              &lt;line x1=&quot;268&quot; y1=&quot;270&quot; x2=&quot;268&quot; y2=&quot;374&quot;/&gt;&lt;line x1=&quot;216&quot; y1=&quot;322&quot; x2=&quot;320&quot; y2=&quot;322&quot;/&gt;
-              &lt;line x1=&quot;231&quot; y1=&quot;285&quot; x2=&quot;305&quot; y2=&quot;359&quot;/&gt;&lt;line x1=&quot;305&quot; y1=&quot;285&quot; x2=&quot;231&quot; y2=&quot;359&quot;/&gt;
-            &lt;/g&gt;
-            &lt;circle cx=&quot;268&quot; cy=&quot;322&quot; r=&quot;8&quot; fill=&quot;#37474f&quot;/&gt;
-          &lt;/g&gt;
-          &lt;!-- front wheel --&gt;
-          &lt;g class=&quot;wheel&quot;&gt;
-            &lt;circle cx=&quot;522&quot; cy=&quot;322&quot; r=&quot;62&quot; fill=&quot;none&quot; stroke=&quot;#222&quot; stroke-width=&quot;7&quot;/&gt;
-            &lt;circle cx=&quot;522&quot; cy=&quot;322&quot; r=&quot;52&quot; fill=&quot;none&quot; stroke=&quot;#cfd8dc&quot; stroke-width=&quot;2&quot;/&gt;
-            &lt;g stroke=&quot;#90a4ae&quot; stroke-width=&quot;3&quot;&gt;
-              &lt;line x1=&quot;522&quot; y1=&quot;270&quot; x2=&quot;522&quot; y2=&quot;374&quot;/&gt;&lt;line x1=&quot;470&quot; y1=&quot;322&quot; x2=&quot;574&quot; y2=&quot;322&quot;/&gt;
-              &lt;line x1=&quot;485&quot; y1=&quot;285&quot; x2=&quot;559&quot; y2=&quot;359&quot;/&gt;&lt;line x1=&quot;559&quot; y1=&quot;285&quot; x2=&quot;485&quot; y2=&quot;359&quot;/&gt;
-            &lt;/g&gt;
-            &lt;circle cx=&quot;522&quot; cy=&quot;322&quot; r=&quot;8&quot; fill=&quot;#37474f&quot;/&gt;
-          &lt;/g&gt;
-          &lt;!-- frame --&gt;
-          &lt;g stroke=&quot;#e63946&quot; stroke-width=&quot;9&quot; fill=&quot;none&quot;&gt;
-            &lt;line x1=&quot;268&quot; y1=&quot;322&quot; x2=&quot;352&quot; y2=&quot;238&quot;/&gt;
-            &lt;line x1=&quot;352&quot; y1=&quot;238&quot; x2=&quot;470&quot; y2=&quot;244&quot;/&gt;
-            &lt;line x1=&quot;470&quot; y1=&quot;244&quot; x2=&quot;398&quot; y2=&quot;326&quot;/&gt;
-            &lt;line x1=&quot;398&quot; y1=&quot;326&quot; x2=&quot;268&quot; y2=&quot;322&quot;/&gt;
-            &lt;line x1=&quot;352&quot; y1=&quot;238&quot; x2=&quot;398&quot; y2=&quot;326&quot;/&gt;
-            &lt;line x1=&quot;470&quot; y1=&quot;244&quot; x2=&quot;522&quot; y2=&quot;322&quot;/&gt;
-          &lt;/g&gt;
-          &lt;!-- seat + handlebar --&gt;
-          &lt;line x1=&quot;352&quot; y1=&quot;238&quot; x2=&quot;344&quot; y2=&quot;222&quot; stroke=&quot;#37474f&quot; stroke-width=&quot;7&quot;/&gt;
-          &lt;ellipse cx=&quot;340&quot; cy=&quot;220&quot; rx=&quot;24&quot; ry=&quot;8&quot; fill=&quot;#222&quot;/&gt;
-          &lt;line x1=&quot;470&quot; y1=&quot;244&quot; x2=&quot;482&quot; y2=&quot;214&quot; stroke=&quot;#37474f&quot; stroke-width=&quot;7&quot;/&gt;
-          &lt;path d=&quot;M462 210 Q484 196 504 210&quot; fill=&quot;none&quot; stroke=&quot;#222&quot; stroke-width=&quot;7&quot;/&gt;
-          &lt;!-- crank --&gt;
-          &lt;g class=&quot;crank&quot;&gt;
-            &lt;circle cx=&quot;398&quot; cy=&quot;326&quot; r=&quot;13&quot; fill=&quot;#ffd94d&quot; stroke=&quot;#37474f&quot; stroke-width=&quot;4&quot;/&gt;
-            &lt;line x1=&quot;398&quot; y1=&quot;326&quot; x2=&quot;398&quot; y2=&quot;300&quot; stroke=&quot;#37474f&quot; stroke-width=&quot;6&quot;/&gt;
-            &lt;line x1=&quot;398&quot; y1=&quot;326&quot; x2=&quot;398&quot; y2=&quot;352&quot; stroke=&quot;#37474f&quot; stroke-width=&quot;6&quot;/&gt;
-            &lt;rect x=&quot;384&quot; y=&quot;294&quot; width=&quot;28&quot; height=&quot;7&quot; rx=&quot;3&quot; fill=&quot;#222&quot;/&gt;
-            &lt;rect x=&quot;384&quot; y=&quot;351&quot; width=&quot;28&quot; height=&quot;7&quot; rx=&quot;3&quot; fill=&quot;#222&quot;/&gt;
-          &lt;/g&gt;
-        &lt;/g&gt;
-
-        &lt;!-- pelican rider --&gt;
-        &lt;g class=&quot;rider&quot;&gt;
-          &lt;!-- legs pedaling --&gt;
-          &lt;path class=&quot;leg-back&quot; d=&quot;M368 236 L392 292 L398 318&quot; fill=&quot;none&quot; stroke=&quot;#f4a261&quot; stroke-width=&quot;13&quot; stroke-linecap=&quot;round&quot;/&gt;
-          &lt;path class=&quot;leg-front&quot; d=&quot;M386 240 L414 288 L402 322&quot; fill=&quot;none&quot; stroke=&quot;#ffb703&quot; stroke-width=&quot;13&quot; stroke-linecap=&quot;round&quot;/&gt;
-          &lt;!-- tail --&gt;
-          &lt;path d=&quot;M292 196 Q252 206 244 232 Q272 236 300 224 Z&quot; fill=&quot;#e9f5f7&quot; stroke=&quot;#b0bec5&quot; stroke-width=&quot;3&quot;/&gt;
-          &lt;!-- body --&gt;
-          &lt;ellipse cx=&quot;352&quot; cy=&quot;198&quot; rx=&quot;72&quot; ry=&quot;52&quot; fill=&quot;#ffffff&quot; stroke=&quot;#b0bec5&quot; stroke-width=&quot;3&quot;/&gt;
-          &lt;ellipse cx=&quot;368&quot; cy=&quot;212&quot; rx=&quot;48&quot; ry=&quot;32&quot; fill=&quot;#eef7f9&quot;/&gt;
-          &lt;!-- neck --&gt;
-          &lt;path d=&quot;M404 168 Q438 138 430 104&quot; fill=&quot;none&quot; stroke=&quot;#ffffff&quot; stroke-width=&quot;26&quot; stroke-linecap=&quot;round&quot;/&gt;
-          &lt;path d=&quot;M404 168 Q438 138 430 104&quot; fill=&quot;none&quot; stroke=&quot;#b0bec5&quot; stroke-width=&quot;29&quot; stroke-linecap=&quot;round&quot; opacity=&quot;0.18&quot;/&gt;
-          &lt;!-- head --&gt;
-          &lt;circle cx=&quot;432&quot; cy=&quot;94&quot; r=&quot;27&quot; fill=&quot;#ffffff&quot; stroke=&quot;#b0bec5&quot; stroke-width=&quot;3&quot;/&gt;
-          &lt;circle cx=&quot;442&quot; cy=&quot;88&quot; r=&quot;4.5&quot; fill=&quot;#14425f&quot;/&gt;
-          &lt;path d=&quot;M428 68 Q446 52 462 66 Q444 70 432 78 Z&quot; fill=&quot;#ffd94d&quot;/&gt;
-          &lt;!-- long beak + pouch, with a fish --&gt;
-          &lt;path d=&quot;M456 92 L548 110 L458 112 Z&quot; fill=&quot;#ffb703&quot; stroke=&quot;#e08e00&quot; stroke-width=&quot;2&quot;/&gt;
-          &lt;path d=&quot;M458 110 Q500 142 540 112 Q500 124 458 110 Z&quot; fill=&quot;#ffcf5c&quot; stroke=&quot;#e08e00&quot; stroke-width=&quot;2&quot;/&gt;
-          &lt;g class=&quot;beak-fish&quot;&gt;
-            &lt;path d=&quot;M498 126 q14 -10 26 0 q-12 10 -26 0 Z&quot; fill=&quot;#4cc9f0&quot;/&gt;
-            &lt;path d=&quot;M524 126 l10 -7 v14 Z&quot; fill=&quot;#4361ee&quot;/&gt;
-            &lt;circle cx=&quot;506&quot; cy=&quot;124&quot; r=&quot;2&quot; fill=&quot;#14425f&quot;/&gt;
-          &lt;/g&gt;
-          &lt;!-- wing holding handlebar --&gt;
-          &lt;path class=&quot;wing&quot; d=&quot;M372 182 Q438 196 486 210 Q440 228 380 214 Q360 198 372 182 Z&quot; fill=&quot;#e9f5f7&quot; stroke=&quot;#b0bec5&quot; stroke-width=&quot;3&quot;/&gt;
-          &lt;!-- scarf --&gt;
-          &lt;path d=&quot;M408 122 q22 10 40 2 l-4 16 q-18 6 -34 -4 Z&quot; fill=&quot;#e63946&quot;/&gt;
-          &lt;path d=&quot;M414 138 q-16 22 -6 40 l14 -6 q-6 -16 -8 -34 Z&quot; fill=&quot;#d90429&quot;/&gt;
-        &lt;/g&gt;
-      &lt;/svg&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
 "></iframe>
+</div>
 <footer>想加新游戏、改速度、加道具，就跟 Muse 说</footer>
 <script>function show(i){document.querySelectorAll('iframe').forEach((f,j)=>f.style.display=j===i?'block':'none');document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}</script>
 </body></html>
