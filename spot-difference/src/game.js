@@ -49,7 +49,7 @@ function buildLevelTabs() {
     btn.type = 'button';
     btn.className = 'level-tab' + (i === state.levelIndex ? ' active' : '')
       + (state.completed.has(i) ? ' done' : '');
-    btn.innerHTML = `${i + 1}. ${lv.title}<small>${lv.difficulty} &middot; ${lv.differences.length} differences</small>`;
+    btn.innerHTML = `${i + 1}. ${lv.title}<small>${lv.difficulty} &middot; ${lv.differences.length} 处不同</small>`;
     btn.addEventListener('click', () => { playClick(); startLevel(i); });
     nav.appendChild(btn);
   });
@@ -101,22 +101,22 @@ function formatTime(seconds) {
 
 function updateHud() {
   const lv = level();
-  $('scene-difficulty').textContent = `${lv.difficulty} · Scene ${state.levelIndex + 1} of ${LEVELS.length}`;
+  $('scene-difficulty').textContent = `${lv.difficulty} · 第 ${state.levelIndex + 1} / ${LEVELS.length} 关`;
   $('scene-title').textContent = lv.title;
   $('scene-subtitle').textContent = lv.subtitle;
   $('remaining-count').textContent = String(remaining());
-  $('found-text').textContent = `${state.found.size} of ${lv.differences.length} found`;
+  $('found-text').textContent = `已找到 ${state.found.size} / ${lv.differences.length}`;
   $('timer-text').textContent = formatTime(state.timeLeft);
   $('timer-card').classList.toggle('urgent', state.mode === 'playing' && state.timeLeft <= 20);
-  $('mistakes-text').textContent = state.mistakes === 1 ? '1 mistake' : `${state.mistakes} mistakes`;
+  $('mistakes-text').textContent = `失误 ${state.mistakes} 次`;
   $('score-text').textContent = String(state.score);
   $('combo-text').textContent = state.combo >= 2
-    ? `Combo x${state.combo} — keep it alive!`
-    : 'Find one to start a combo';
-  $('hints-left').textContent = `${state.hintsLeft} left`;
+    ? `连击 x${state.combo}，保持住！`
+    : '找到一个开启连击';
+  $('hints-left').textContent = `剩 ${state.hintsLeft} 次`;
   $('hint-btn').disabled = state.hintsLeft <= 0 || state.mode !== 'playing' || remaining() === 0;
   $('lens-btn').setAttribute('aria-pressed', String(state.lensOn));
-  $('pause-btn').innerHTML = state.mode === 'paused' ? 'Resume <kbd>P</kbd>' : 'Pause <kbd>P</kbd>';
+  $('pause-btn').innerHTML = state.mode === 'paused' ? 'Resume <kbd>P</kbd>' : '暂停 <kbd>P</kbd>';
   buildProgressDots();
 }
 
@@ -132,7 +132,7 @@ function attemptMark(x, y, panel) {
   });
   if (best >= 0 && bestDist <= diffs[best].r + 10) {
     if (state.found.has(best)) {
-      setMessage('That one is already ringed — keep hunting.');
+      setMessage('这处已经圈过了，继续找。');
       return;
     }
     registerFind(best);
@@ -152,7 +152,7 @@ function registerFind(index) {
   burst(d.x, d.y, 0);
   burst(d.x, d.y, 1);
   playFound(state.combo);
-  setMessage(`Found it — ${d.label}. +${points}${remaining() ? ` · ${remaining()} to go` : ''}`);
+  setMessage(`找到了——${d.label}。+${points}${remaining() ? ` · 还剩 ${remaining()} 处` : ''}`);
   updateHud();
   if (remaining() === 0) winLevel();
 }
@@ -167,7 +167,7 @@ function registerMistake(x, y, panel) {
   void board.offsetWidth;
   board.classList.add('shake');
   playWrong();
-  setMessage('Not a difference — 5 seconds gone. Look again…', true);
+  setMessage('不是不同处，扣 5 秒。再仔细看看…', true);
   updateHud();
   if (state.timeLeft <= 0) loseLevel();
 }
@@ -183,13 +183,13 @@ function useHint(longPulse = false) {
   state.hintsUsed += 1;
   state.score = Math.max(0, state.score - 40);
   if (!state.staged) playHint();
-  setMessage('The lanterns are pointing… watch for the pulsing ring.');
+  setMessage('灯笼在指路…看闪烁的圆圈。');
   updateHud();
 }
 
 function winLevel() {
   state.mode = 'won';
-  setMessage(`All ${level().differences.length} differences found — scene complete!`);
+  setMessage(`${level().differences.length} 处不同全部找到，本关完成！`);
   state.completed.add(state.levelIndex);
   const timeBonus = Math.round(state.timeLeft) * 5;
   state.score += timeBonus;
@@ -197,15 +197,15 @@ function winLevel() {
     : state.mistakes <= 4 ? 2 : 1;
   $('veil-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
   const last = state.levelIndex === LEVELS.length - 1;
-  $('veil-title').textContent = last ? 'Every lantern matched!' : 'Scene complete!';
+  $('veil-title').textContent = last ? 'Every lantern matched!' : '本关完成!';
   $('veil-body').innerHTML =
-    `All ${level().differences.length} differences found in <strong>${level().title}</strong> ` +
-    `with ${formatTime(state.timeLeft)} to spare.<br>` +
-    `Time bonus +${timeBonus} · Mistakes ${state.mistakes} · Hints used ${state.hintsUsed} · ` +
-    `<strong>Score ${state.score}</strong>` +
-    (last ? '<br>You have a truly sharp eye. The harbour lights are yours.' : '');
-  $('veil-primary').textContent = last ? 'Play from the harbour' : 'Next scene';
-  $('veil-secondary').textContent = 'Play this scene again';
+    `在<strong>${level().title}</strong>找到全部 ${level().differences.length} 处不同，` +
+    `还剩 ${formatTime(state.timeLeft)}。<br>` +
+    `时间奖励 +${timeBonus} · 失误 ${state.mistakes} 次 · 用提示 ${state.hintsUsed} 次 · ` +
+    `<strong>分数 ${state.score}</strong>` +
+    (last ? '<br>火眼金睛！港口的灯火都归你了。' : '');
+  $('veil-primary').textContent = last ? 'Play from the harbour' : '下一关';
+  $('veil-secondary').textContent = '重玩本关';
   $('veil').hidden = false;
   buildLevelTabs();
   updateHud();
@@ -214,15 +214,15 @@ function winLevel() {
 
 function loseLevel() {
   state.mode = 'lost';
-  setMessage('Time up — the blue rings show what was hiding.', true);
+  setMessage('时间到——蓝圈标出了没找到的不同。', true);
   $('veil-stars').textContent = '☆☆☆';
-  $('veil-title').textContent = 'The lanterns dim…';
+  $('veil-title').textContent = '灯笼熄了…';
   $('veil-body').innerHTML =
-    `Time ran out in <strong>${level().title}</strong> with ${remaining()} ` +
-    `difference${remaining() === 1 ? '' : 's'} still hiding. ` +
-    `The blue rings show where they were.<br><strong>Score ${state.score}</strong>`;
-  $('veil-primary').textContent = 'Try this scene again';
-  $('veil-secondary').textContent = 'Back to scene 1';
+    `在<strong>${level().title}</strong>时间用完，还有 ${remaining()} 处不同没找到。` +
+    '' +
+    `蓝圈标出了它们的位置。<br><strong>分数 ${state.score}</strong>`;
+  $('veil-primary').textContent = '重玩本关';
+  $('veil-secondary').textContent = '回到第 1 关';
   $('veil').hidden = false;
   updateHud();
   if (!state.staged) playLose();
@@ -232,10 +232,10 @@ function togglePause() {
   if (state.mode === 'playing') {
     state.mode = 'paused';
     $('veil-stars').textContent = '❚❚';
-    $('veil-title').textContent = 'Paused';
-    $('veil-body').textContent = 'The pictures are covered while you rest your eyes. No peeking, no timer.';
-    $('veil-primary').textContent = 'Keep hunting';
-    $('veil-secondary').textContent = 'Restart scene';
+    $('veil-title').textContent = '已暂停';
+    $('veil-body').textContent = '休息一下眼睛，图片已遮住，计时暂停。';
+    $('veil-primary').textContent = '继续找';
+    $('veil-secondary').textContent = '重开本关';
     $('veil').hidden = false;
   } else if (state.mode === 'paused') {
     state.mode = 'playing';
@@ -383,7 +383,7 @@ function drawLens(ctx, panel) {
   ctx.fillStyle = 'rgba(255,217,122,0.95)';
   ctx.font = '700 13px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('LENS x2', x, y - radius - 12);
+  ctx.fillText('放大 x2', x, y - radius - 12);
   ctx.restore();
 }
 
@@ -477,7 +477,7 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     state.reticle.panel = 1 - state.reticle.panel;
     state.mouse = { ...state.reticle, inside: true };
-    setMessage(state.reticle.panel === 0 ? 'Reticle on the Original.' : 'Reticle on the Twin.');
+    setMessage(state.reticle.panel === 0 ? '准星在原图。' : '准星在找不同图。');
   } else if (key === 'h') useHint();
   else if (key === 'l') { state.lensOn = !state.lensOn; updateHud(); }
   else if (key === 'p' || key === 'escape') {
@@ -492,7 +492,7 @@ document.addEventListener('keydown', (event) => {
 function toggleSound() {
   setMuted(!isMuted());
   $('sound-btn').setAttribute('aria-pressed', String(!isMuted()));
-  $('sound-btn').innerHTML = isMuted() ? 'Muted <kbd>M</kbd>' : 'Sound <kbd>M</kbd>';
+  $('sound-btn').innerHTML = isMuted() ? 'Muted <kbd>M</kbd>' : '声音 <kbd>M</kbd>';
   if (!isMuted()) playClick();
 }
 
@@ -549,7 +549,7 @@ function applyHash() {
   if (params.get('hint') === '1' && remaining() > 0) useHint(true);
   if (remaining() === 0 && foundCount > 0) winLevel();
   else if (foundCount > 0) {
-    setMessage(`Found it — ${level().differences[foundCount - 1].label}. ${remaining()} to go`);
+    setMessage(`找到了——${level().differences[foundCount - 1].label}。还剩 ${remaining()} 处`);
   }
   updateHud();
 }

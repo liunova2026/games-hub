@@ -7,20 +7,20 @@ const {
 
 const conservatoryLevel = {
   id: 'conservatory',
-  title: 'Clockwork Conservatory',
-  subtitle: 'Glass, brass and very patient plants',
-  difficulty: 'Medium',
+  title: '发条温室',
+  subtitle: '玻璃、黄铜和耐心的植物',
+  difficulty: '中等',
   time: 180,
   differences: [
-    { x: 300, y: 118, r: 44, label: 'The great clock tells another time' },
-    { x: 108, y: 196, r: 32, label: 'A hanging lamp changed colour' },
-    { x: 452, y: 210, r: 32, label: 'A butterfly lost its spots' },
-    { x: 150, y: 392, r: 36, label: 'The roses bloomed violet' },
-    { x: 512, y: 352, r: 34, label: 'A red book became green' },
-    { x: 368, y: 480, r: 34, label: 'The watering can vanished' },
-    { x: 196, y: 108, r: 30, label: 'A star appeared in the glass' },
-    { x: 300, y: 430, r: 38, label: 'The fountain fish jumped out' },
-    { x: 94, y: 398, r: 38, label: 'A fern grew a golden frond' },
+    { x: 300, y: 118, r: 44, label: '大钟的时间变了' },
+    { x: 108, y: 196, r: 32, label: '吊灯变了颜色' },
+    { x: 452, y: 210, r: 32, label: '蝴蝶少了斑点' },
+    { x: 150, y: 392, r: 36, label: '玫瑰开成了紫色' },
+    { x: 512, y: 352, r: 34, label: '红书变成了绿书' },
+    { x: 368, y: 480, r: 34, label: '洒水壶不见了' },
+    { x: 196, y: 108, r: 30, label: '玻璃上多了一颗星' },
+    { x: 300, y: 430, r: 38, label: '喷泉里的鱼跳出来了' },
+    { x: 94, y: 398, r: 38, label: '蕨类长出金色叶子' },
   ],
   draw(ctx, twin, t) {
     // Glasshouse air

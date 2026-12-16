@@ -7,18 +7,18 @@ const {
 
 const harborLevel = {
   id: 'harbor',
-  title: 'Lantern Harbor',
-  subtitle: 'Dusk over the old ferry pier',
-  difficulty: 'Easy',
+  title: '灯笼港',
+  subtitle: '老渡口码头的黄昏',
+  difficulty: '简单',
   time: 150,
   differences: [
-    { x: 502, y: 78, r: 40, label: 'The moon changed its face' },
-    { x: 230, y: 179, r: 30, label: 'One string lantern turned teal' },
-    { x: 414, y: 344, r: 42, label: 'A sail lost its red stripe' },
-    { x: 132, y: 292, r: 28, label: 'A harbour window went dark' },
-    { x: 96, y: 466, r: 38, label: 'The pier cat wandered off' },
-    { x: 292, y: 104, r: 30, label: 'A third gull joined the sky' },
-    { x: 512, y: 452, r: 34, label: 'The fish sign flipped its tail' },
+    { x: 502, y: 78, r: 40, label: '月亮变了脸' },
+    { x: 230, y: 179, r: 30, label: '一串灯笼里有一盏变青色' },
+    { x: 414, y: 344, r: 42, label: '船帆少了红条纹' },
+    { x: 132, y: 292, r: 28, label: '港口一扇窗熄了灯' },
+    { x: 96, y: 466, r: 38, label: '码头的猫不见了' },
+    { x: 292, y: 104, r: 30, label: '天上多了一只海鸥' },
+    { x: 512, y: 452, r: 34, label: '鱼招牌的尾巴反了' },
   ],
   draw(ctx, twin, t) {
     // Sky
