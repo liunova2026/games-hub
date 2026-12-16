@@ -18,8 +18,8 @@ footer{text-align:center;color:#6b7280;font-size:11px;padding:6px calc(8px + env
 @media (max-height:500px){header{display:none}footer{display:none}nav{padding:6px 8px}}
 @media (min-width:900px){nav button{padding:10px 22px}}
 </style></head><body>
-<header><h1>🎮 liu 的游戏合集</h1><p>三个小游戏，手机电脑都能玩</p></header>
-<nav><button class="active" onclick="show(0)">🍉 合成大西瓜</button><button onclick="show(1)">🐍 3D 贪吃蛇</button><button onclick="show(2)">🎰 3D 老虎机</button></nav>
+<header><h1>🎮 liu 的游戏合集</h1><p>四个小游戏，手机电脑都能玩</p></header>
+<nav><button class="active" onclick="show(0)">🍉 合成大西瓜</button><button onclick="show(1)">🐍 3D 贪吃蛇</button><button onclick="show(2)">🎰 3D 老虎机</button><button onclick="show(3)">🏮 找不同 · 双灯</button></nav>
 <div class="stage">
 <iframe id="f0" style="display:block" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot;&gt;
@@ -365,7 +365,7 @@ cyls.forEach((c,i)=&gt;{c.style.transform=`rotateX(0deg)`});
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-"></iframe>
+"></iframe><iframe id="f3" style="display:none" src="spot-difference/index.html" title="找不同 · 双灯"></iframe>
 </div>
 <footer>想加新游戏、改速度、加道具，就跟 Muse 说</footer>
 <script>function show(i){document.querySelectorAll('iframe').forEach((f,j)=>f.style.display=j===i?'block':'none');document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}</script>

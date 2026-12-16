@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="Twin Lanterns: an original spot-the-difference game. Three hand-drawn scenes, two near-identical pictures, and a counter of how many differences remain.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lamp lamp-a"></span><span class="lamp lamp-b"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="tagline">Spot the difference &middot; three scenes, two pictures, one sharp eye</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Choose a scene"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="scene-card">
+      <span class="hud-label" id="scene-difficulty">Easy</span>
+      <strong id="scene-title">Lantern Harbor</strong>
+      <span id="scene-subtitle">Dusk over the old ferry pier</span>
+    </div>
+    <div class="hud-card hud-big" id="remaining-card">
+      <span class="hud-label">Still to find</span>
+      <strong><span id="remaining-count">7</span></strong>
+      <span id="found-text">0 of 7 found</span>
+    </div>
+    <div class="hud-card hud-big" id="timer-card">
+      <span class="hud-label">Time left</span>
+      <strong id="timer-text">2:30</strong>
+      <span id="mistakes-text">0 mistakes</span>
+    </div>
+    <div class="hud-card hud-big" id="score-card">
+      <span class="hud-label">Score</span>
+      <strong id="score-text">0</strong>
+      <span id="combo-text">Find one to start a combo</span>
+    </div>
+    <div id="controls">
+      <button id="hint-btn" type="button">Hint <kbd>H</kbd><span id="hints-left">3 left</span></button>
+      <button id="lens-btn" type="button" aria-pressed="false">Lens <kbd>L</kbd></button>
+      <button id="pause-btn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restart-btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound <kbd>M</kbd></button>
+      <button id="help-btn" type="button">How to play <kbd>?</kbd></button>
+    </div>
+  </section>
+
+  <div id="progress-row" aria-hidden="true"><div id="progress-dots"></div><div id="message" role="status"></div></div>
+
+  <main id="boards">
+    <figure class="board" id="board-left">
+      <figcaption><span class="board-tag">Original</span><span class="board-hint">click a difference</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="600" height="540" aria-label="Original picture"></canvas>
+        <canvas class="overlay" id="overlay-left" width="600" height="540"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="board" id="board-right">
+      <figcaption><span class="board-tag twin">Twin</span><span class="board-hint">or click here</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="600" height="540" aria-label="Twin picture with differences"></canvas>
+        <canvas class="overlay" id="overlay-right" width="600" height="540"></canvas>
+      </div>
+    </figure>
+
+    <div id="veil" hidden>
+      <div id="veil-card">
+        <div id="veil-stars" aria-hidden="true"></div>
+        <h2 id="veil-title">Scene complete</h2>
+        <p id="veil-body"></p>
+        <div id="veil-actions">
+          <button id="veil-primary" type="button">Next scene</button>
+          <button id="veil-secondary" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="helpbar">
+    <span><kbd>Mouse</kbd> click either picture</span>
+    <span><kbd>Arrows</kbd> / <kbd>WASD</kbd> move the reticle</span>
+    <span><kbd>Enter</kbd> mark</span>
+    <span><kbd>Tab</kbd> switch picture</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>L</kbd> lens</span>
+    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> scene</span>
+    <span class="footer-note">Wrong clicks cost 5 seconds. Every scene is drawn in code &mdash; no images, works offline.</span>
+  </footer>
+</div>
+
+<div id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div id="help-card">
+    <h2 id="help-title">How to play Twin Lanterns</h2>
+    <p>Each scene is painted twice. The <strong>Twin</strong> quietly changes a handful of
+    details &mdash; a lantern's colour, a missing cat, a clock telling another time.
+    Find them all before the timer runs out.</p>
+    <ul>
+      <li><strong>Click</strong> a difference on either picture. Found differences are ringed on both.</li>
+      <li><strong>Keyboard:</strong> arrow keys or WASD move the reticle, <kbd>Enter</kbd> marks,
+      <kbd>Tab</kbd> swaps pictures.</li>
+      <li><strong>Hints</strong> (<kbd>H</kbd>) pulse around one unfound difference, three per scene.</li>
+      <li><strong>Lens</strong> (<kbd>L</kbd>) magnifies wherever your mouse rests.</li>
+      <li>Fast finds build a <strong>combo</strong> worth bonus points; a wrong click costs
+      5 seconds and breaks the combo.</li>
+      <li>Scenes grow sneakier: 7 differences at the harbour, 9 in the conservatory,
+      11 on the observatory roof.</li>
+    </ul>
+    <button id="help-close" type="button">Start hunting</button>
+  </div>
+</div>
+
+<script src="src/primitives.js"></script>
+<script src="src/scene-harbor.js"></script>
+<script src="src/scene-conservatory.js"></script>
+<script src="src/scene-observatory.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
